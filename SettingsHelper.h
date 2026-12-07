@@ -272,24 +272,30 @@ class SettingsHelper {
         void setCanvasHeight(const double height);
 
         /**
+         * Getters & Setters for Config Dialog w & h.
+         */
+        double getConfigDialogWidth();
+        void setConfigDialogWidth(const double width);
+
+        double getConfigDialogHeight();
+        void setConfigDialogHeight(const double height);
+
+        /**
          * Getters & setters of window config mode.
          */
         bool getConfigMode();
-
         void setConfigMode(const bool state);
 
         /**
          * Getters & setters for user configurable bool settings.
          */
         bool getBoolSetting(const QString setting);
-
         void setBoolSetting(const QString setting, const bool value);
 
         /**
          * Getters & setters for user configurable int settings.
          */
         int getIntSetting(const QString setting);
-
         void setIntSetting(const QString setting, const int value);
 
         /**
@@ -301,7 +307,6 @@ class SettingsHelper {
          * Getters & setters for user configurable string settings.
          */
         QString getStringSetting(const QString setting);
-
         void setStringSetting(const QString setting,
             const QString value);
 

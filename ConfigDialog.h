@@ -17,9 +17,6 @@ class ConfigDialog : public QDialog {
     Q_OBJECT
 
     public:
-        static inline const int CONFIG_DIALOG_WIDTH = 575;
-        static inline const int CONFIG_DIALOG_HEIGHT = 750;
-
         static inline const int FORM_TOP_BOTTOM_SPACING = 20;
         static inline const int FORM_LAYOUT_ROW_SPACING = 5;
 
@@ -80,6 +77,11 @@ class ConfigDialog : public QDialog {
          */
         void sendConfigDialogUpdatedEvent(
             const bool canvasNeedsRedraw);
+
+        /**
+         * Keep users preferred Dialog size.
+         */
+        void resizeEvent(QResizeEvent* event) override;
 
         /**
          * Show this apps "About" dialog.
