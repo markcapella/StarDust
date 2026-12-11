@@ -57,7 +57,6 @@ class SettingsHelper {
         IC_QString DESKTOP_OVERHANG = "Allow Desktop Overhang";
         IC_QString DIVIDER_6 = "divider06";
 
-        IC_QString SHOW_PIN_ON_WINDOW_HOVER = "Show Pin on Window Hover";
         IC_QString AUTOHIDE_CONTROLS = "Auto hide Controls";
         IC_QString AUTOHIDE_DELAY = "Auto hide Delay";
 
@@ -203,11 +202,6 @@ class SettingsHelper {
               .rangeMaximum = numeric_limits<int>::max()
             },
 
-            { .name = SHOW_PIN_ON_WINDOW_HOVER,
-              .valueType = BOOL_VALUETYPE, .initialValue = "true",
-              .rangeMinimum = numeric_limits<int>::min(),
-              .rangeMaximum = numeric_limits<int>::max()
-            },
             { .name = AUTOHIDE_CONTROLS,
               .valueType = BOOL_VALUETYPE, .initialValue = "false",
               .rangeMinimum = numeric_limits<int>::min(),

@@ -122,17 +122,6 @@ class StickyWindow {
         void drawAllWindowButtons();
 
         /**
-         * Cursor watcher makes visible any Pin button or corner
-         * Control button visible the mouse is hovering.
-         */
-        void makeAnyHoveredControlButtonVisible(const bool optimize);
-
-        /**
-         * Setter for all other Hovered ControlButton visibility state.
-         */
-        void setHoveredControlButtonVisibility(const QPoint position);
-
-        /**
          * Set visibility state of the four corner control buttons on
          * or off based on ConfigMode and update auto hide timer.
          */
@@ -223,6 +212,18 @@ class StickyWindow {
          * according to user pref.
          */
         void maybeAdjustWindowOverhang();
+
+        /**
+         * Set visibility of hovered control button when first
+         * hovered in window, or during mouse movement in window.
+         */
+        void setHoveredButtonVisible(const XEvent event);
+
+        /**
+         * Reset control button visibility when no longer
+         * hovered in window.
+         */
+        void unsetHoveredButtonVisibility();
 
         /**
          * Members.

@@ -630,18 +630,6 @@ const QStringList TRANSLATION_SET_57 = { "Apply",
     "適用する", "Toepassen", "Aplicar", "Применять"
 };
 
-const QStringList DISPLAY_PIN_ON_HOVER_SET = {
-    "Show Pin on Window Hover",
-    "Pin beim Überfahren des Fensters anzeigen",
-    "Mostrar Pin al pasar el cursor sobre la ventana",
-    "Afficher l'épingle au survol de la fenêtre",
-    "Mostra il PIN al passaggio del mouse sulla finestra",
-    "ウィンドウにホバーしたときにピンを表示",
-    "Pin weergeven bij muisaanwijzer over venster",
-    "Mostrar Pino ao Passar o Mouse sobre a Janela",
-    "Показать PIN при наведении на окно"
-};
-
 const QStringList TRANSLATION_SET_59 = { "Allow Desktop Overhang",
     "Desktop-Überhang zulassen", "Permitir exceso de escritorio",
     "Autoriser le surplomb du bureau", "Consenti la sporgenza del desktop",
@@ -747,7 +735,6 @@ const vector<QStringList> ALL_TRANSLATIONS = {
     TRANSLATION_SET_55,
     TRANSLATION_SET_56,
     TRANSLATION_SET_57,
-    DISPLAY_PIN_ON_HOVER_SET,
     TRANSLATION_SET_59,
     SVG_CREDITS_LINE_SET,
     SVG_CREDITS_NAME_LINE_SET,
