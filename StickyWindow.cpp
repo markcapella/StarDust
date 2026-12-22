@@ -670,8 +670,23 @@ StickyWindow::handleX11EventQueue() {
 
             // Detect root window or desktop property changes.
             case PropertyNotify:
+                // Our window's desktop assignment changed.
+                if (event.xproperty.window == mX11Window &&
+                    event.xproperty.atom == XInternAtom(mDisplay,
+                        "_NET_WM_DESKTOP", False)) {
+                    handleWindowDesktopChange();
+                    break;
+                }
                 // For root window changes.
                 if (event.xproperty.window == DefaultRootWindow(mDisplay)) {
+                    // VISIBLE DESKTOP change.
+                    if (event.xproperty.atom == XInternAtom(mDisplay,
+                        "_NET_CURRENT_DESKTOP", False)) {
+                        handleDesktopChange();
+                        draw();
+                        break;
+                    }
+
                     // MAXIMUM DESKTOPS parm change.
                     if (event.xproperty.atom == XInternAtom(mDisplay,
                         "_NET_NUMBER_OF_DESKTOPS", False)) {
@@ -680,13 +695,6 @@ StickyWindow::handleX11EventQueue() {
                         draw();
                         break;
                     }
-                    // VISIBLE DESKTOP change.
-                    if (event.xproperty.atom == XInternAtom(mDisplay,
-                        "_NET_CURRENT_DESKTOP", False)) {
-                        draw();
-                        break;
-                    }
-                    break;
                 }
                 break;
 
@@ -840,6 +848,25 @@ StickyWindow::handleX11EventQueue() {
         }
     }
     return false;
+}
+
+/**
+ * Handles visible desktop changes.
+ */
+void
+StickyWindow::handleDesktopChange() {
+
+    // const int VISIBLE_DESKTOP = mXHelper->getVisibleDesktop();
+    // cout << "Visible desktop now : " << VISIBLE_DESKTOP << "." << endl;
+}
+
+/**
+ * Handles window desktop assignment changes.
+ */
+void
+StickyWindow::handleWindowDesktopChange() {
+
+    mOpenboxHelper->ensureWindowOnAllDesktops(mX11Window);
 }
 
 /**
