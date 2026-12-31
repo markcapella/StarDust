@@ -177,7 +177,7 @@ class SettingsHelper {
             },
 
             { .name = ON_TOP_INSTEAD,
-              .valueType = BOOL_VALUETYPE, .initialValue = "false",
+              .valueType = BOOL_VALUETYPE, .initialValue = "true",
               .rangeMinimum = numeric_limits<int>::min(),
               .rangeMaximum = numeric_limits<int>::max()
             },

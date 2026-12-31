@@ -1,13 +1,16 @@
 
 #pragma once
 
+//
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QMessageBox>
+#include <QScrollBar>
 #include <QSettings>
 #include <QVBoxLayout>
 
+//
 #include <X11/Xutil.h>
 
 /**

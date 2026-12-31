@@ -46,6 +46,11 @@ ConfigDialog::ConfigDialog(QWidget* parent) : QDialog(parent) {
     QScrollArea* scrollArea = new QScrollArea();
     scrollArea->setWidget(formContainer);
     scrollArea->setWidgetResizable(true);
+    scrollArea->setStyleSheet(
+        "QScrollBar:vertical { width: 6px; background: #f5f6f7; } "
+        "QScrollBar::handle:vertical { background: #5294e2; "
+            "min-height: 30px; }"
+    );
 
     // The whole thing wraps up into vbox layout.
     mMainLayout = new QVBoxLayout(this);
